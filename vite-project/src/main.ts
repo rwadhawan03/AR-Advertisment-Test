@@ -25,16 +25,18 @@ import { bootstrapCameraKit } from '@snap/camera-kit';
 
   // Add Zoom Controls
   const zoomControls = document.createElement('div');
-  zoomControls.style.position = 'absolute';
-  zoomControls.style.top = '10px';
-  zoomControls.style.left = '50%';
-  zoomControls.style.transform = 'translateX(-50%)';
-  zoomControls.style.backgroundColor = 'rgba(0, 0, 0, 0.5)';
-  zoomControls.style.padding = '10px';
-  zoomControls.style.borderRadius = '8px';
-  zoomControls.style.display = 'flex';
-  zoomControls.style.alignItems = 'center';
-  zoomControls.style.gap = '10px';
+  Object.assign(zoomControls.style, {
+    position: 'absolute',
+    top: '10px',
+    left: '50%',
+    transform: 'translateX(-50%)',
+    backgroundColor: 'rgba(0, 0, 0, 0.5)',
+    padding: '10px',
+    borderRadius: '8px',
+    display: 'flex',
+    alignItems: 'center',
+    gap: '10px',
+  });
   document.body.appendChild(zoomControls);
 
   // Create Zoom Slider
@@ -49,12 +51,14 @@ import { bootstrapCameraKit } from '@snap/camera-kit';
   // Create Zoom Reset Button
   const resetZoomButton = document.createElement('button');
   resetZoomButton.innerText = 'Reset Zoom';
-  resetZoomButton.style.padding = '5px 10px';
-  resetZoomButton.style.border = 'none';
-  resetZoomButton.style.backgroundColor = '#fff';
-  resetZoomButton.style.color = '#000';
-  resetZoomButton.style.cursor = 'pointer';
-  resetZoomButton.style.borderRadius = '5px';
+  Object.assign(resetZoomButton.style, {
+    padding: '5px 10px',
+    border: 'none',
+    backgroundColor: '#fff',
+    color: '#000',
+    cursor: 'pointer',
+    borderRadius: '5px',
+  });
   zoomControls.appendChild(resetZoomButton);
 
   // Handle Zoom Change
@@ -72,14 +76,16 @@ import { bootstrapCameraKit } from '@snap/camera-kit';
   // Add button to capture photo
   const captureButton = document.createElement('button');
   captureButton.innerText = 'Capture Photo';
-  captureButton.style.position = 'absolute';
-  captureButton.style.top = '10px';
-  captureButton.style.left = '10px';
-  captureButton.style.backgroundColor = '#fff';
-  captureButton.style.padding = '8px 12px';
-  captureButton.style.border = 'none';
-  captureButton.style.borderRadius = '5px';
-  captureButton.style.cursor = 'pointer';
+  Object.assign(captureButton.style, {
+    position: 'absolute',
+    top: '10px',
+    left: '10px',
+    backgroundColor: '#fff',
+    padding: '8px 12px',
+    border: 'none',
+    borderRadius: '5px',
+    cursor: 'pointer',
+  });
   document.body.appendChild(captureButton);
 
   captureButton.addEventListener('click', () => {
@@ -106,15 +112,17 @@ import { bootstrapCameraKit } from '@snap/camera-kit';
   // Function to display live GPS coordinates
   const displayCoordinates = () => {
     const coordsDiv = document.createElement('div');
-    coordsDiv.style.position = 'absolute';
-    coordsDiv.style.bottom = '10px';
-    coordsDiv.style.right = '10px';
-    coordsDiv.style.backgroundColor = 'rgba(0, 0, 0, 0.7)';
-    coordsDiv.style.color = 'white';
-    coordsDiv.style.padding = '12px';
-    coordsDiv.style.borderRadius = '8px';
-    coordsDiv.style.fontSize = '14px';
-    coordsDiv.style.fontFamily = 'Arial, sans-serif';
+    Object.assign(coordsDiv.style, {
+      position: 'absolute',
+      bottom: '10px',
+      right: '10px',
+      backgroundColor: 'rgba(0, 0, 0, 0.7)',
+      color: 'white',
+      padding: '12px',
+      borderRadius: '8px',
+      fontSize: '14px',
+      fontFamily: 'Arial, sans-serif',
+    });
     coordsDiv.innerText = 'Fetching location...';
     document.body.appendChild(coordsDiv);
 
